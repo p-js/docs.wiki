@@ -17,19 +17,6 @@ The PJS library provides a unified way to embed and use different video players.
     - [PJS.onPlayer](#a4-3)
     - [jQuery/Zepto Support](#a4-4)
 
-<a name="a0"/>
-## Builds
-Builds are deployed to http://media.mtvnservices.com/player/js/{version}. They are accessible through http://media.mtvnservices.com/pjs/?v={version}. The /pjs/ route will 
-return the correct build for the correct context (user agent, referrer, etc.).
-
-<a name="a1"/>
-## Loading
-The PJS library is loaded just like any other javascript file. If you include it in the head, it is considered "blocking" and will be loaded before your page. You can put it in the footer to avoid this. 
-
-If you know the library is loaded, you can use it right away. However, if you want to decouple your logic, you can use some boilerplate code to listen for an `_pjsReady` feature. 
-See more [here](#a4-2).
-
-
 <a name="a2"/>
 ## Getting Started
 
@@ -128,63 +115,6 @@ Likewise, and events object may be defined. See more here [PJS.defaultEvents][de
 ```javascript
 var PJS = PJS || {};
 PJS.defaultEvents = {onMediaStart:function(event){}};
-```
-### Callbacks (v2.10.x, for older api versions contact the player team.)
-
-*These callbacks are great way to write decoupled code, you don't need to know when or how the API is loaded, 
-or how a player is created, but you can define logic based on these events.*
-
-<a name="a4-2"/>
-##### _mtvnPlayerAPIReady
-```javascript
-var _mtvnPlayerAPIReady = _mtvnPlayerAPIReady || [];
-// it's best to add functions with "push", the api overrides it once it loads,
-// so you don't have to check PJS.isReady.
-_mtvnPlayerAPIReady.push(function(){
-    // fires when the api has loaded.
-    // or if the api is already loaded.
-    // now I can create players.
-    var player = new PJS.Player(element);
-});
-```
-
-<a name="a4-3"/>
-##### _mtvnPlayerReady
-```javascript
-var _mtvnPlayerReady = _mtvnPlayerReady || [];
-_mtvnPlayerReady.push(function(player){
-    // fired every time a player is created. 
-    // I can now add listeners and invoke methods.
-    player.mute();
-    player.on("stateChange:playing",function(){
-        // playing.
-    });
-});
-```
-
-<a name="a4-4"/>
-#### jQuery/Zepto support
-
-Main benefits:
-- Tie into [placeholder](#b3) mark up and create the player when the placeholder is clicked.
-- Use jQuery style event handlers and method invokations.
-
-_Requires jQuery 1.4.4_
-
-##### Events
-Events work similar to hooking into a `PJS.Player` instance. Except you bind like so:
-```javascript
-// you bind off the jQuery-wrapped placeholder element.
-$().bind("PJS:ready", callback);
-```
-Also, your callback will be different. It will be a jQuery callback: the first arguement will be the jQuery event, and the second will be the `PJS.Player` [events object](#b2).
-
-##### Methods
-Methods can be triggered by calling `trigger` on a jQuery collection.
-```javascript
-// you trigger off the jQuery-wrapped placeholder element.
-$().trigger("PJS:pause");
-$().trigger("PJS:playIndex",[1,10]); // Pass arguments as an array.
 ```
 
 [docs]: http://mtvn-player.github.com/embed-api/docs/
