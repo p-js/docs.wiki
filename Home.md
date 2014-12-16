@@ -8,7 +8,7 @@ The PJS library provides a unified way to embed and use different video players.
 - [Loading](#a1)
 - [Getting Started](#a2)
     - [config](#b1)
-    - [events](#b2)
+    - [events](http://github.com/p-js/docs/wiki/Events)
     - [placeholders](#b3)
 - [Building and testing](#a3)
 - [Advanced usage](#a4)
@@ -53,42 +53,6 @@ var players = new PJS.Player($("selector"),config,events);
 <a name="b1"/>
 #### Config object
 The most common properties that you'll use are width, height and uri. See [here][config] for more.
-
-<a name="b2"/>
-#### Events
-The events object is an object with method names that map to callback functions. See [here][events] for more.
-_In 2.5.x, the on prefix for events is no longer needd. e.g. `onStateChange` is now `stateChange`._
-```javascript
-var events = {
-    mediaStart:function(event){
-      // event.target equals the player that dispatched the event.
-    },
-    metadata:function(event){
-        // event.data is the metadata or other data depending on the event.
-    }
-};
-```
-Each function has one argument with two properties:
-- target: The player that dispatched the event
-- data: An optional property that contains data about the event.
-
-Events can be added to a player object as well with `on`, and removed with `off` (`bind` and `unbind` are also supported).
-
-```javascript
-player.on("stateChange",function(event){
-    // event.data is the state
-});
-player.on("stateChange:playing",function(event){
-    // some events support filtering. (v2.5.0)
-});
-player.on("playheadUpdate:20",function(event){
-    // this works like a cue point, firing at 20 seconds. (v2.5.0)
-});
-player.one("playheadUpdate:20",function(event){
-    // the one method only fires once. (v2.5.0)
-});
-```
-See the [docs][events] for more.
 
 <a name="b3"/>
 #### Placeholders
