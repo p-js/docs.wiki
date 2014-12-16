@@ -39,7 +39,7 @@ The [PJS.Player][constructor] constructor takes 3 arguments
 2. a [config][config] object. 
 3. an [events][events] object.
 
-#### Creating a single player with the PJS.Player constructor
+#### Using the PJS.Player constructor
 ```javascript
 var player = new PJS.Player(element, config, events);
 // or:
