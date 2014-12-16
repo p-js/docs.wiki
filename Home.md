@@ -2,10 +2,8 @@
 
 The PJS library provides a unified way to embed and use different video players. The latest player is called EdgePlayer. PJS also provides support for Player Prime and the Legacy HTML5 Player which are created with what was referred to as the Embed API.
 
-- [Builds](#a0)
 - [Docs][docs]
 - [Version History](http://github.com/p-js/docs/wiki/Version-History)
-- [Loading](#a1)
 - [Getting Started](https://github.com/p-js/docs/wiki/Getting-Started)
 - [Advanced usage](#a4)
     - [Defining defaults](#a4-1)
