@@ -6,36 +6,13 @@ The PJS library provides a unified way to embed and use different video players.
 - [Docs][docs]
 - [Version History](http://github.com/p-js/docs/wiki/Version-History)
 - [Loading](#a1)
-- [Getting Started](#a2)
-    - [config](#b1)
-    - [events](http://github.com/p-js/docs/wiki/Events)
-    - [placeholders](#b3)
-- [Building and testing](#a3)
+- [Getting Started](https://github.com/p-js/docs/wiki/Getting-Started)
 - [Advanced usage](#a4)
     - [Defining defaults](#a4-1)
     - [PJS.addCallback](#a4-2)
     - [PJS.onPlayer](#a4-3)
     - [jQuery/Zepto Support](#a4-4)
 
-<a name="a2"/>
-## Getting Started
-
-The [PJS.Player][constructor] constructor takes 3 arguments
-
-1. a css selector, an element, or a jQuery collection.
-2. a [config][config] object. 
-3. an [events][events] object.
-
-#### Using the PJS.Player constructor
-```javascript
-var player = new PJS.Player(element, config, events);
-// or:
-var player = new PJS.Player($("selector")[0], config, events);
-// or:
-var players = new PJS.Player($("selector"),config,events);
-// #("selector") is a collection, so passing it in will return
-// an array of players.
-```
 
 <a name="b1"/>
 #### Config object
