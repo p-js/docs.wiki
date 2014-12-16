@@ -1,7 +1,10 @@
 #### jQuery/Zepto support
 
-> This is a style preference, but does offer the advantage of not having a global "player" variable. However, there are a lot of ways you can structure your app so you don't have 
-a global player(s) variable.
+> This is a style preference, but the most popular reason to use it has been
+to avoid having a global "player" variable and instead trigger off the `$(.pjs)` 
+jQuery collection. Since `$` is usually accessible by most parts of the page, 
+it's a shortcut to just finding a way to sharing a reference to a normal [PJS.Player] 
+instance. Overall, not recommended.  
 
 Main benefit:
 - Use jQuery style event handlers and method invocations.
