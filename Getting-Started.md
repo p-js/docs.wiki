@@ -1,10 +1,11 @@
+#### Using the PJS.Player constructor
+
 The [PJS.Player][constructor] constructor takes 3 arguments
 
 1. a css selector, an element, or a jQuery collection.
 2. a [config][config] object. 
 3. an [events][events] object.
 
-#### Using the PJS.Player constructor
 ```javascript
 var player = new PJS.Player(element, config, events);
 // or:
@@ -15,4 +16,19 @@ var players = new PJS.Player($("selector"),config,events);
 // an array of players.
 ```
 
+#### Placeholders
+A placeholder is markup defined by you that will take the place of the player until the placeholder is clicked. This allows you to create a lighter version of the poster screen, and delay a video player download to improve the load time of the page.
+
+###### Placeholder markup and data attributes
+
+A play button image will be layered over the img below when PJS loads.
+When the placeholder is clicked, a `PJS.Player` will be created.
+
+```html
+<div class="pjs" data-contentUri="mgid:uma:videoTest:mtv.com:490777" data-auto-create>
+    <img src="http://pjs-production.elasticbeanstalk.com/placeholder/mgid:uma:videoTest:mtv.com:490777"
+    width="640" height="360">
+</div>
+```
+For all data attributes see: [Date Attributes](https://github.com/p-js/docs/wiki/Data-attributes).
 [constructor]: http://p-js.github.io/docs/#!/api/PJS.Player
