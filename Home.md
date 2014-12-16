@@ -1,5 +1,3 @@
-# PJS
-
 > This is a work in progress
 
 The PJS library provides a unified way to embed and use different video players. The latest player is called EdgePlayer. PJS also provides support for Player Prime and the Legacy HTML5 Player which are created with what was referred to as the Embed API.
@@ -8,15 +6,15 @@ The PJS library provides a unified way to embed and use different video players.
 - [Docs][docs]
 - [Version History](http://github.com/p-js/docs/wiki/Version-History)
 - [Loading](#a1)
-- [Usage](#a2)
+- [Getting Started](#a2)
     - [config](#b1)
     - [events](#b2)
     - [placeholders](#b3)
 - [Building and testing](#a3)
 - [Advanced usage](#a4)
     - [Defining defaults](#a4-1)
-    - [MTVNPlayer.addCallback](#a4-2)
-    - [MTVNPlayer.onPlayer](#a4-3)
+    - [PJS.addCallback](#a4-2)
+    - [PJS.onPlayer](#a4-3)
     - [jQuery/Zepto Support](#a4-4)
 
 <a name="a0"/>
@@ -33,56 +31,23 @@ See more [here](#a4-2).
 
 
 <a name="a2"/>
-## Usage
+## Getting Started
 
 The [PJS.Player][constructor] constructor takes 3 arguments
 
-1. either an id or an element.
+1. a css selector, an element, or a jQuery collection.
 2. a [config][config] object. 
 3. an [events][events] object.
 
-#### Creating a single player with the MTVNPlayer.Player constructor
+#### Creating a single player with the PJS.Player constructor
 ```javascript
-var player = new MTVNPlayer.Player("elementId",config,events);
-```
-
-or
-```javascript
-var player = new MTVNPlayer.Player(element,config,events);
-```
-    
-For a full example see [here][example1].
-
-#### Creating multiple players with MTVNPlayer.createPlayers.
-If you want to define a series of identical players, you can list them in html
-```html
-<div class="MTVNPlayer" data-contenturi="mgid:cms:video:nick.com:920786"></div>
-<div class="MTVNPlayer" data-contenturi="mgid:cms:video:nick.com:646789"></div>
-```
-
-Then invoke the [MTVNPlayer.createPlayers][createPlayers] method.  
-
-```javascript
-MTVNPlayer.createPlayers("div.MTVNPlayer",config,events);
-```
-
-All this method does is find an array of elements that match the selector, and then it takes each element and passes it to the [MTVNPlayer.Player][constructor] constructor.
-<a name="a2-1"/>
-#### Element attributes
-When passing an element to the [MTVNPlayer.Player][constructor] constructor, or using [MTVNPlayer.createPlayers][createPlayers], the element can have properties that act as its config. These properites match the config properties but are preceded with `data-`.
-
-```html
-<div data-contenturi="mgid:cms:video:nick.com:920786" data-flashVars="autoPlay=true&sid=12345"></div>
-```
-
-As you can see, a property that is an object such as flashVars, is represented like querystring parameters.
-
-See [here][config] for a list of all config properties.
-
-The only exception to this is width and height. They are defined like so:
-
-```html
-<div data-contenturi="mgid:cms:video:nick.com:920786" style="width:640px;height:320px"></div>
+var player = new PJS.Player(element, config, events);
+// or:
+var player = new PJS.Player($("selector")[0], config, events);
+// or:
+var players = new PJS.Player($("selector"),config,events);
+// #("selector") is a collection, so passing it in will return
+// an array of players.
 ```
 
 <a name="b1"/>
@@ -131,26 +96,26 @@ A placeholder is markup defined by you that will take the place of the player un
 
 ###### Placeholder markup
 A play button image will be layered over the img below by the embed api. 
-When the placeholder is clicked, an `MTVNPlayer.Player` will be created.
+When the placeholder is clicked, an `PJS.Player` will be created.
 
 ```html
-<div class="MTVNPlayer" data-contentUri="mgid:uma:video:mtv.com:661024">
+<div class="PJS" data-contentUri="mgid:uma:video:mtv.com:661024">
     <img src="http://mtv.mtvnimages.com/uri/mgid:uma:video:mtv.com:661024?width=640&height=360"
     width="640" height="360">
 </div>
 ```
 ###### Placeholder configuration
-The configuration for the `MTVNPlayer.Player` will come from [MTVNPlayer.defaultConfig](#a4-1), and from the [data attributes](#a2-1) defined on the placeholder itself. The data attributes will override the config values.
+The configuration for the `PJS.Player` will come from [PJS.defaultConfig](#a4-1), and from the [data attributes](#a2-1) defined on the placeholder itself. The data attributes will override the config values.
 
 ###### Placeholder invokation
 The placeholder code is invoked by calling player() on a collection of jQuery elements. Using the markup defined above, the call would look like this:
 ```javascript
-    $(".MTVNPlayer").player();
+    $(".PJS").player();
 ```
 ###### Empty Placeholder
-If `$(".MTVNPlayer").player();` is invoked, and the placeholder has no children, a player will be created immediately.
+If `$(".PJS").player();` is invoked, and the placeholder has no children, a player will be created immediately.
 ```html
-<div class="MTVNPlayer" data-contentUri="mgid:uma:video:mtv.com:661024">
+<div class="PJS" data-contentUri="mgid:uma:video:mtv.com:661024">
 </div>
 ```
 
@@ -187,18 +152,18 @@ To run the Embed API test page open `test/index.html` in the browser.
 
 *The defaults can be defined before the API is loaded.*
 
-##### MTVNPlayer.defaultConfig
-You can define a [MTVNPlayer.defaultConfig][defaultConfig] object. This will be applied to all players.
+##### PJS.defaultConfig
+You can define a [PJS.defaultConfig][defaultConfig] object. This will be applied to all players.
 ```javascript
-var MTVNPlayer = MTVNPlayer || {};
-MTVNPlayer.defaultConfig = {width:640,height:320};
+var PJS = PJS || {};
+PJS.defaultConfig = {width:640,height:320};
 ```
 
-##### MTVNPlayer.defaultEvents
-Likewise, and events object may be defined. See more here [MTVNPlayer.defaultEvents][defaultEvents] and a full example [here][example2].
+##### PJS.defaultEvents
+Likewise, and events object may be defined. See more here [PJS.defaultEvents][defaultEvents] and a full example [here][example2].
 ```javascript
-var MTVNPlayer = MTVNPlayer || {};
-MTVNPlayer.defaultEvents = {onMediaStart:function(event){}};
+var PJS = PJS || {};
+PJS.defaultEvents = {onMediaStart:function(event){}};
 ```
 ### Callbacks (v2.10.x, for older api versions contact the player team.)
 
@@ -210,12 +175,12 @@ or how a player is created, but you can define logic based on these events.*
 ```javascript
 var _mtvnPlayerAPIReady = _mtvnPlayerAPIReady || [];
 // it's best to add functions with "push", the api overrides it once it loads,
-// so you don't have to check MTVNPlayer.isReady.
+// so you don't have to check PJS.isReady.
 _mtvnPlayerAPIReady.push(function(){
     // fires when the api has loaded.
     // or if the api is already loaded.
     // now I can create players.
-    var player = new MTVNPlayer.Player(element);
+    var player = new PJS.Player(element);
 });
 ```
 
@@ -243,27 +208,27 @@ Main benefits:
 _Requires jQuery 1.4.4_
 
 ##### Events
-Events work similar to hooking into a `MTVNPlayer.Player` instance. Except you bind like so:
+Events work similar to hooking into a `PJS.Player` instance. Except you bind like so:
 ```javascript
 // you bind off the jQuery-wrapped placeholder element.
-$().bind("MTVNPlayer:ready", callback);
+$().bind("PJS:ready", callback);
 ```
-Also, your callback will be different. It will be a jQuery callback: the first arguement will be the jQuery event, and the second will be the `MTVNPlayer.Player` [events object](#b2).
+Also, your callback will be different. It will be a jQuery callback: the first arguement will be the jQuery event, and the second will be the `PJS.Player` [events object](#b2).
 
 ##### Methods
 Methods can be triggered by calling `trigger` on a jQuery collection.
 ```javascript
 // you trigger off the jQuery-wrapped placeholder element.
-$().trigger("MTVNPlayer:pause");
-$().trigger("MTVNPlayer:playIndex",[1,10]); // Pass arguments as an array.
+$().trigger("PJS:pause");
+$().trigger("PJS:playIndex",[1,10]); // Pass arguments as an array.
 ```
 
 [docs]: http://mtvn-player.github.com/embed-api/docs/
-[config]: http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Player-cfg-config
-[events]: http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Events
-[defaultEvents]: http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer-property-defaultEvents
-[createPlayers]: http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer-method-createPlayers
-[defaultConfig]: http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer-property-defaultConfig
-[constructor]: http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Player
+[config]: http://mtvn-player.github.com/embed-api/docs/#!/api/PJS.Player-cfg-config
+[events]: http://mtvn-player.github.com/embed-api/docs/#!/api/PJS.Events
+[defaultEvents]: http://mtvn-player.github.com/embed-api/docs/#!/api/PJS-property-defaultEvents
+[createPlayers]: http://mtvn-player.github.com/embed-api/docs/#!/api/PJS-method-createPlayers
+[defaultConfig]: http://mtvn-player.github.com/embed-api/docs/#!/api/PJS-property-defaultConfig
+[constructor]: http://mtvn-player.github.com/embed-api/docs/#!/api/PJS.Player
 [example1]: /mtvn-player/embed-api/blob/master/test/public/examples/with-constructor.html
 [example2]: /mtvn-player/embed-api/blob/master/test/public/examples/default-events.html
