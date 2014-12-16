@@ -2,7 +2,7 @@
 
 Main benefits:
 - Tie into [placeholder](#b3) mark up and create the player when the placeholder is clicked.
-- Use jQuery style event handlers and method invokations.
+- Use jQuery style event handlers and method invocations.
 
 ##### Events
 Events work similar to hooking into a `PJS.Player` instance. Except you bind like so:
@@ -10,7 +10,7 @@ Events work similar to hooking into a `PJS.Player` instance. Except you bind lik
 // you bind off the jQuery-wrapped placeholder element.
 $().bind("PJS:ready", callback);
 ```
-Also, your callback will be different. It will be a jQuery callback: the first arguement will be the jQuery event, and the second will be the `PJS.Player` [events object](#b2).
+Also, your callback will be different. It will be a jQuery callback: the first argument will be the jQuery event, and the second will be the `PJS.Player` [events object](#b2).
 
 ##### Methods
 Methods can be triggered by calling `trigger` on a jQuery collection.
