@@ -14,3 +14,5 @@ var players = new PJS.Player($("selector"),config,events);
 // #("selector") is a collection, so passing it in will return
 // an array of players.
 ```
+
+[constructor]: http://p-js.github.io/docs/#!/api/PJS.Player
