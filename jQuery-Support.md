@@ -1,5 +1,8 @@
 #### jQuery/Zepto support
 
+> This is a style preference, but does offer the advantage of not having a global "player" variable. However, there are a lot of ways you can structure your app so you don't have 
+a global player(s) variable.
+
 Main benefit:
 - Use jQuery style event handlers and method invocations.
 
