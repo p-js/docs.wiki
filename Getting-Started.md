@@ -31,4 +31,6 @@ When the placeholder is clicked, a `PJS.Player` will be created.
 </div>
 ```
 For all data attributes see: [Date Attributes](https://github.com/p-js/docs/wiki/Data-attributes).
+
+To interact with a player created in this fashion, use a [`_pjsPlayerReady` callback](https://github.com/p-js/docs/wiki/Player-Created-Callback).
 [constructor]: http://p-js.github.io/docs/#!/api/PJS.Player
