@@ -1,7 +1,7 @@
 You will get a specific implementation based on your context (user agent, pmt settings, referrer, etc.), when [requesting the library](Loading-the-PJS-Library) from the `http://media.mtvnservices.com/pjs/` route. 
 
 Each implementation shares the same [API](http://p-js.github.io/docs/), 
-and they are all created the same way. 
+and they are all [instantiated](Creating-Players) the same way. 
 
 #### EdgePlayer
 
