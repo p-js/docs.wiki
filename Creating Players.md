@@ -11,7 +11,7 @@ var player = new PJS.Player(element, config, events);
 // or:
 var player = new PJS.Player($("selector")[0], config, events);
 // or:
-var players = new PJS.Player($("selector"),config,events);
+var players = new PJS.Player($("selector"), config, events);
 // #("selector") is a collection, so passing it in will return
 // an array of players.
 ```
