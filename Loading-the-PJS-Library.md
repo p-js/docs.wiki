@@ -31,3 +31,5 @@ _pjsReady.push(function(){
     var player = new PJS.Player(element);
 });
 ```
+
+Once you've loaded the script see [Creating-Players].
