@@ -19,12 +19,10 @@ var players = new PJS.Player($("selector"), config, events);
 The `PJS.Player` instance could be one of three [implemenations](Implementations), depending on context and what was returned from the run-time request for the library.
 
 #### Placeholders
-A placeholder is markup defined by you that will take the place of the player until the placeholder is clicked. This allows you to create a lighter version of the poster screen, and delay a video player download to improve the load time of the page.
+
+A placeholder is html markup defined by you that will take the place of the player until the placeholder is clicked.
 
 ###### Placeholder markup and data attributes
-
-A play button image will be layered over the img below when PJS loads.
-When the placeholder is clicked, a `PJS.Player` will be created.
 
 ```html
 <div class="pjs" data-contentUri="mgid:uma:videoTest:mtv.com:490777" data-auto-create>
@@ -35,4 +33,22 @@ When the placeholder is clicked, a `PJS.Player` will be created.
 For all data attributes see: [Date Attributes](https://github.com/p-js/docs/wiki/Data-attributes).
 
 To interact with a player created in this fashion, use a [`_pjsPlayerReady` callback](https://github.com/p-js/docs/wiki/Player-Created-Callback).
+
+###### Placeholder Implementations
+
+The concept of the placeholder varies slightly for each [implementation](Implementations).
+
+####### EdgePlayer
+
+In EdgePlayer, the player code has already been loaded, 
+so you haven't really saved avoid any code download.
+
+####### Flash and Player Prime
+
+The most useful placeholder since Player Prime is only downloaded once the user clicks.
+
+####### Legacy HTML5 
+
+Placeholders are not ideal since on mobile a user click is required to activate playback. This means you would have the placeholder and then an iframe would be created and there would be another placeholder. Click events don't propagate into the iframe.
+
 [constructor]: http://p-js.github.io/docs/#!/api/PJS.Player
