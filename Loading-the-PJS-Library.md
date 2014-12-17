@@ -19,11 +19,10 @@ The callback approach can be used like this:
 ##### _pjsReady
 ```javascript
 var _pjsReady = _pjsReady || [];
-// it's best to add functions with "push", the api overrides it once it loads,
-// so you don't have to check PJS.isReady.
+// you must use push!
 _pjsReady.push(function(){
     // fires when the api has loaded,
-    // or if the api is already loaded.
+    // or if the api is already loaded it will fire immediately.
 
     // now I can create players.
     var player = new PJS.Player(element);
