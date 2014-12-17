@@ -2,7 +2,7 @@
 Builds are deployed to http://media.mtvnservices.com/player/js/{version}. They are accessible through http://media.mtvnservices.com/pjs/?v={version}. The /pjs/ route will 
 return the correct build for the correct context (user agent, referrer, etc.).
 
-> The PJS library must be loaded from the route, and not compiled in to your project, 
+> The PJS library must be loaded at runtime, and not compiled in to your project, 
 since the user agent and context are used to determine the appropriate build (e.g. mobile doesn't get flash).
 
 ## Loading
