@@ -32,4 +32,4 @@ _pjsReady.push(function(){
 });
 ```
 
-Once you've loaded the script see [Creating Players](wiki/Creating-Players).
+Once you've loaded the script see [Creating Players](Creating-Players).
