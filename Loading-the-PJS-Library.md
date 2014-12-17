@@ -7,7 +7,7 @@ The PJS library is loaded just like any other javascript file.
 
 ```html
 <script src="http://media.mtvnservices.com/pjs/?v=1.0.0"></script>
-```html
+```
 
 If you include it in the head, it is considered "blocking" and will be loaded before your page. You can put it in the footer to avoid this.
 
