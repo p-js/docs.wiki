@@ -3,9 +3,18 @@ Builds are deployed to http://media.mtvnservices.com/player/js/{version}. They a
 return the correct build for the correct context (user agent, referrer, etc.).
 
 ## Loading
-The PJS library is loaded just like any other javascript file. If you include it in the head, it is considered "blocking" and will be loaded before your page. You can put it in the footer to avoid this. 
+The PJS library is loaded just like any other javascript file. 
 
-If you know the library is loaded, you can use it right away. However, if you want to decouple your logic, you can use some boilerplate code to listen for a `_pjsReady` feature. 
+```html
+<script src="http://media.mtvnservices.com/pjs/?v=1.0.0"></script>
+```html
+
+If you include it in the head, it is considered "blocking" and will be loaded before your page. You can put it in the footer to avoid this.
+
+You can use a callback to know when the PJS library has loaded, this way your script
+include can be anywhere.
+
+The callback approach can be used like this:
 
 ##### _pjsReady
 ```javascript
