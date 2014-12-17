@@ -25,7 +25,7 @@ A placeholder is html markup defined by you that will take the place of the play
 ##### Placeholder markup and data attributes
 
 ```html
-<div class="pjs" data-contentUri="mgid:uma:videoTest:mtv.com:490777" data-auto-create>
+<div class="pjs" data-content-uri="mgid:uma:videoTest:mtv.com:490777" data-auto-create>
     <img src="http://pjs-production.elasticbeanstalk.com/placeholder/mgid:uma:videoTest:mtv.com:490777"
     width="640" height="360">
 </div>
