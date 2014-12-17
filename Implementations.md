@@ -5,7 +5,7 @@ and they are all [instantiated](Creating-Players) the same way.
 
 #### EdgePlayer
 
-The latest player. The majority of the player code is included in the response for the PJS library. A video element is created in the host page and is wrapped by the player code. 
+The latest player. The majority of the player code is included in the response for the PJS library. A video element is created in the host page and is wrapped by the player code.
 
 #### Flash wrapper for Player Prime
 
