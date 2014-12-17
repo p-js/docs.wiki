@@ -1,8 +1,3 @@
-#### Implementations
-
-You will get a specific implementation based on your context (user agent, pmt settings, referrer, etc.), when [requesting the library](Loading-the-PJS-Library) from the `http://media.mtvnservices.com/pjs/` route. Each implementation shares the same API, 
-and they are all created the same way. There are differences in capabilities (see [Implementations](Implementations). 
-
 #### Using the PJS.Player constructor
 
 The [PJS.Player][constructor] constructor takes 3 arguments
@@ -20,6 +15,8 @@ var players = new PJS.Player($("selector"),config,events);
 // #("selector") is a collection, so passing it in will return
 // an array of players.
 ```
+
+The `PJS.Player` instance could be one of three [implemenations](Implementations), depending on context and what was returned from the run-time request for the library.
 
 #### Placeholders
 A placeholder is markup defined by you that will take the place of the player until the placeholder is clicked. This allows you to create a lighter version of the poster screen, and delay a video player download to improve the load time of the page.
