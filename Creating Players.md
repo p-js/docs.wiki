@@ -40,8 +40,7 @@ The concept of the placeholder varies slightly for each [implementation](Impleme
 
 ###### EdgePlayer
 
-In EdgePlayer, the player code has already been loaded, 
-so you haven't really saved avoid any code download.
+In EdgePlayer, the code to create the player is included in the PJS library, so there is no subsequent download of code after the placeholder is clicked. 
 
 ###### Flash and Player Prime
 
