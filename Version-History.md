@@ -29,13 +29,17 @@
  * Change namespace from MTVNPlayer to PJS (MTVNPlayer remains an alias)
  * Use Zepto without "data" module
 
-0.9.4 / 2014-12-31 (support, not included until 0.14.0)
+0.9.4 / 2014-12-31 
 ==================
+
+ > **support branch**, not included until 0.13.0
 
  * Use $.noConflict(true) instead of $.noConflict() to return global jQuery to original value.
 
-0.9.3 / 2014-12-5 (support, not included again until 0.9.4 and 0.14.0)
+0.9.3 / 2014-12-5 
 ==================
+
+ > **support branch**, not included again until 0.9.4 and 0.13.0
 
  * Catch Coda error so other events will work
 
