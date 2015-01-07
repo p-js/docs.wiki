@@ -1,3 +1,14 @@
+0.13.0 / 2015-01-07 
+==================
+
+ * Use swfobject 2.2 instead of 2.3, since 2.2 is more stable, fixes BTGSITESUPPORT-3225
+ * Include support branch 0.9.4 which fixes jQuery override, fix edgeplayer.js renaming for coverage and tests
+ * Remove pjs-url-util dependency
+ * Rename player.js to edgeplayer.js, fixes BRBPL-4434
+ * Private repo config changes for Jenkins
+ * Fix issue with big play button, closes BRBPL-4419
+ * Merge in support 0.9.3
+ * Call pause when learn more is clicked, fixes BRBPL-4398
 
 0.12.0 / 2014-12-02 
 ==================
@@ -347,144 +358,4 @@
   * more loading icon tweaks.
   * loading icon responding to stalled state. buffering state has been removed since it's not quite useful, stalled is a better indication of when we need to show the loading icon.
   * loading icon, shown only before first play event for now.
-  * optimized big play button. - not loading it at runtime, but it's compiled in.(Adds 2k to initial download) - no hover image, instead just increase opacitiy a little.
-  * added PlayerView to listen to touch/mouse events on the video element. api sends buffered event and duration event separated gui code into AdDisplay, Controls and Native Control Managers.
-  * calculate offset if not provided in vmap.
-
-3.2.0 / 2013-07-11 
-==================
-
-  * message startIndex into player if it's specified in config (html5 player)
-  * unicorn references renamed to vmap.
-  * Best practice for underscore, don't _.bindAll(this) without method names.
-  * Math.ceil time so we don't see your ad will resume in 0.
-  * handle a seek time of undefined better.
-  * don't hide the native controls while the user is scrubbing, it causes the player to break.
-  * don't check for width/height isNaN, Zepto/jQuery will do that for you.
-  * Auto-creating players for where data-auto-create exists. Updating GUI path.
-  * set width and height of placeholder so css isn't required.
-  * stringifying css instead of doing it manually
-  * vmapURL is a jsonp url, so don't go through the proxy.
-  * cleaned up element structure.
-  * Learn more button is now passed the ClickThrough url from the vmap.
-  * Ad GUI and Ad Model updates. Default packages. Update default form factors.
-
-3.1.0 / 2013-06-26 
-==================
-
-  * updating dialog dependency path
-  * start 3.1.0
-
-
-2.7.0 / 2013-03-11 
-==================
-
-  * 2.7.0 is mostly internal refactoring. 
-  * BRBSUPPORT-1343 removing instance from hash map correctly when invoking destroy.
-  * Create HTML5 Player when on Wii U. Closes #18 BRBPL-3517
-
-2.6.4 / 2013-03-05 
-==================
-
-  * BRBSUPPORT-1343 Fixes #10. Destroy method - Destroy must be invoked when removing a player on ie8 and lower, to avoid throwing an error (Null is not an object). This has to do solely with the way flash and ie8 interact, and is not an embed-api issue per se. Calling destroy will also remove the player instance from a global hash.
-
-
-2.6.3 / 2013-02-19 
-==================
-
-  * Structural change. Setting the width and height on the container element, and always setting player height and width to 100%. This is so other components can go inside the container element and use the height and width. 
-  * Fix for isHTML5Player and jQuery plugin, remove the placeholder. 
-  * Using underscore's isArray method instead of checking instanceof.
-
-2.6.2 / 2013-02-12 
-==================
-
-  * Refactoring for endslate. 
-
-2.6.1 / 2013-02-11 
-==================
-
-  * Discarded Zepto on non-IE browsers for consistency. Could be added back as an optimization.
-  
-
-2.6.0 / 2013-02-10 
-==================
-
-  * [BRBPL-3223](http://jira.mtvi.com/browse/BRBPL-3223) Support for loading endslate module.
-  * [BRBPL-3461](http://jira.mtvi.com/browse/BRBPL-3461) jQuery Plugin only used for flash players. 
-  * Package management with `MTVNPlayer.provide` and `MTVNPlayer.require`
-
- 
-2.5.1 / 2013-1-14 
-==================
-
-  * [BRBPL-3426](http://jira.mtvi.com/browse/BRBPL-3426) handle performance event from the flash and html5 player. handle config event from html5 player. 
-
-
-2.5.0 / 2013-1-3 
-==================
-
-  * [BRBPL-3345](http://jira.mtvi.com/browse/BRBPL-3345) Support for placeholders and jQuery style event binding and method invokation.
-  * `on`, `off`, and `one` deprecate `bind`, `unbind`, and `once`, respectively. 
-  * Event name change - 'on' is no longer needed to prefix events. e.g. `player.on("ready",..` instead of `player.on("onReady",..`.
-  * Support for filtered events such as `playStateChange:playing`. 
-  * Support for cue points `playheadUpdate:20`, fires at 20 seconds.
-  * Fixed a bug where events fired in the reverse order they were added. They now fire in order.
-  * `MTVNPlayer.getPlayer(uri)`, gets a player that was created with a specific uri.
-  * `MTVNPlayer.gc()`, remove any players that aren't in the document from the MTVNPlayer's internal hash map.
-  * Fixed issue with `MTVNPlayer.defaultConfig` overriding configs passed to players.
-  * Now using `MTVNPlayer.defaultConfig` when invoking new `MTVNPlayer.Player`. It was only used with `MTVNPlayer.createPlayers()` previously.
-  * Converted buster unit tests to QUnit tests. Increased coverage.
-
-
-2.4.4 / 2012-12-14 
-==================
-
-  * [BRBPL-3353](http://jira.mtvi.com/browse/BRBPL-3353) Load HTML5 for Android 4 and up.
-
-
-2.4.3 / 2012-11-29 
-==================
-
-  * [BRBPL-3350](http://jira.mtvi.com/browse/BRBPL-3350) Fix Prime 2 play state inconsistencies. 
-
-
-2.4.2 / 2012-11-10 
-==================
-
-  * [BRBPL-3232](http://jira.mtvi.com/browse/BRBPL-3232) Kindle Fire support. 
-  
-  
-2.4.1 / 2012-11-10 (broken, bug fix in 2.4.2)
-==================
-
-  * Fix for [once](http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Player-method-once) method: unbind the event before calling the callback, in case the callback triggers the event again.
- 
-
-2.4.0 / 2012-8-30 
-==================
-  * New event: [onFullScreenChange](http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Events-event-onFullScreenChange).
-  * Fix for Prime 2 and [currentMetadata.index](http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Player-property-currentMetadata).
-  * [BRBPL-2890](http://jira.mtvi.com/browse/BRBPL-2890) Show user clip share from API. 
-  * Share reporting for endslate or other future gui elements.
-  * syndicated.js - the syndicated.js build goes in an iframe and wraps exactly one player that's in that iframe.
-
-
-2.3.1 / 2012-7-18
-==================
-  * 2.3.0 had a build error.
- 
-
-2.3.0 / 2012-7-18
-==================
-  * bug fix for BRBPL-2356, was passing id instead of contentWindow.
-  * fix issue with sid introduced in module refactoring.
-  * write the version to MTVNPlayer.version.
-  * fix [setVolume](http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Player-method-setVolume), was invoking wrong flash method.
-  * including swfobject in the build.
-  * New event: [onIndexChange](http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Events-event-onIndexChange).
-  * Self-invoking Constructor - In case `MTVNPlayer.Player` is called without the `new` keyword.
-  * New property: [isHTML5Player](http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer-property-isHTML5Player).
-  * Fixed cascading configuration issue with width and height being set to empty strin when parsed from the style attribute.
-  * [BRBPL-2572](http://jira.mtvi.com/browse/BRBPL-2572) Allow events to be queued before player is ready.
-  * Maintaining correct aspect ratio and dimensions for embed API method [getEmbedCode](http://mtvn-player.github.com/embed-api/docs/#!/api/MTVNPlayer.Player-method-getEmbedCode).
+  * optimized big play button. - not loading it at runtime, but it's compiled in.(Add
