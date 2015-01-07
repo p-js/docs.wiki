@@ -2,7 +2,7 @@
 ==================
 
  * Use swfobject 2.2 instead of 2.3, since 2.2 is more stable, fixes BTGSITESUPPORT-3225
- * Include support branch 0.9.4 which fixes jQuery override, fix edgeplayer.js renaming for coverage and tests
+ * Include support branch 0.9.4 which fixes jQuery override
  * Remove pjs-url-util dependency
  * Rename player.js to edgeplayer.js, fixes BRBPL-4434
  * Private repo config changes for Jenkins
