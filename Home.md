@@ -1,4 +1,4 @@
-PJS stands for Player JavaScript.
+**_PJS_ stands for _Player JavaScript_.**
 
 The PJS library provides a unified way to embed and use different video players. The latest player is called `EdgePlayer`. PJS also provides support for Player Prime and the Legacy HTML5 Player which are created with what was referred to as the Embed API.
 
