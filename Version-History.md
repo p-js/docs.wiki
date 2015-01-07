@@ -5,7 +5,6 @@
  * Include support branch 0.9.4 which fixes jQuery override
  * Remove pjs-url-util dependency
  * Rename player.js to edgeplayer.js, fixes BRBPL-4434
- * Private repo config changes for Jenkins
  * Fix issue with big play button, closes BRBPL-4419
  * Merge in support 0.9.3
  * Call pause when learn more is clicked, fixes BRBPL-4398
