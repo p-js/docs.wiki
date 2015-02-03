@@ -1,3 +1,20 @@
+0.14.0 / 2015-02-03 
+==================
+
+ * Adjust the bento-style metadata, fixes BTGSITESUPPORT-3227
+ * Change duration of idle time to 3 seconds
+ * Run karma tests for flash.js and html5.js
+ * If content started playing before BTG loads, make sure the state history is relayed, fixes BTGSITESUPPORT-3227
+ * Use video 1.9.0, fixes BRBPL-4461. Manage the playhead better
+ * Use gui 0.13.4 with Android scrubbing fixes, fixes BRBPL-4472
+ * Fix seeking BRBPL-4461, fix big play button, use new bento and bento-model-adapter
+ * Use Bento 1.13.0
+ * Deploy to S3
+ * Refactoring userManager into singleton
+ * Reset playhead offset after an ad plays
+ * Don't trigger metadata event from ad complete
+ * Make sure Freewheel ads send metadata events, fixes BRBPL-4460
+
 0.13.0 / 2015-01-07 
 ==================
 
